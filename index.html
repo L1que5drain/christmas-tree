@@ -132,6 +132,16 @@
   <div class="err" id="loadErr"></div>
 </div>
 
+<script>
+  // 兜底：如果 3D 脚本迟迟没跑起来（比如模块加载失败），别让加载画面一直卡着
+  setTimeout(function () {
+    var err = document.getElementById('loadErr');
+    if (!window.__sceneReady && err && err.style.display !== 'block') {
+      err.style.display = 'block';
+      err.textContent = '场景没能加载出来，可能是网络问题，刷新页面再试一次吧。';
+    }
+  }, 15000);
+</script>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.js" } }
 </script>
@@ -442,6 +452,7 @@ loader.load(
     blob.scale.setScalar(Math.max(size.x, size.z) * 0.72);
 
     loaderEl.classList.add('done');
+    window.__sceneReady = true;
   },
   (xhr) => {
     if (xhr.total > 0) loadFill.style.width = Math.round(xhr.loaded / xhr.total * 100) + '%';
@@ -449,6 +460,7 @@ loader.load(
   () => {
     loadErr.style.display = 'block';
     loadErr.textContent = '圣诞树模型没加载出来，请检查网络后刷新页面重试。';
+    window.__sceneReady = true;
   }
 );
 
