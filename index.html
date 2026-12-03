@@ -444,7 +444,7 @@ loader.load(
     // 根据树高架相机
     const h = size.y;
     const dist = (h / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.95;
-    const target = new THREE.Vector3(0, h * 0.42, 0);
+    const target = new THREE.Vector3(0, h * 0.60, 0);
     const dir = new THREE.Vector3(0.42, 0.34, 1).normalize();
     camera.position.copy(target).addScaledVector(dir, dist);
     camera.lookAt(target);
