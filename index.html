@@ -44,7 +44,7 @@
 
   /* 提示 */
   .hint {
-    position: fixed; bottom: calc(96px + env(safe-area-inset-bottom)); left: 0; right: 0;
+    position: fixed; bottom: calc(132px + env(safe-area-inset-bottom)); left: 0; right: 0;
     text-align: center; z-index: 5; pointer-events: none;
     font-size: 12px; letter-spacing: .25em; color: rgba(220, 228, 248, .55);
     font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
@@ -143,7 +143,7 @@
   }, 15000);
 </script>
 <script type="importmap">
-{ "imports": { "three": "./vendor/three.module.js" } }
+{ "imports": { "three": "./vendor/three.module.min.js" } }
 </script>
 
 <script type="module">
@@ -278,14 +278,14 @@ const moon = new THREE.Sprite(new THREE.SpriteMaterial({
   map: softTex, color: 0xe8eeff, transparent: true, opacity: 0.95,
   depthWrite: false, fog: false
 }));
-moon.position.set(-34, 30, -62);
-moon.scale.set(16, 16, 1);
+moon.position.set(-30, 16, -58);
+moon.scale.set(18, 18, 1);
 scene.add(moon);
 const moonCore = new THREE.Sprite(new THREE.SpriteMaterial({
   map: softTex, color: 0xffffff, transparent: true, opacity: 1, depthWrite: false, fog: false
 }));
 moonCore.position.copy(moon.position);
-moonCore.scale.set(6, 6, 1);
+moonCore.scale.set(7, 7, 1);
 scene.add(moonCore);
 
 /* ---------- 雪地 ---------- */
@@ -436,8 +436,8 @@ loader.load(
 
     // 根据树高架相机
     const h = size.y;
-    const dist = (h / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.45;
-    const target = new THREE.Vector3(0, h * 0.46, 0);
+    const dist = (h / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.62;
+    const target = new THREE.Vector3(0, h * 0.44, 0);
     const dir = new THREE.Vector3(0.42, 0.34, 1).normalize();
     camera.position.copy(target).addScaledVector(dir, dist);
     camera.lookAt(target);
@@ -489,7 +489,7 @@ function spawnBurst(point) {
   });
   const pts = new THREE.Points(geo, mat);
   scene.add(pts);
-  bursts.push({ pts, vel, life: 1.4 });
+  bursts.push({ pts, vel, life: 1.8 });
 }
 
 canvas.addEventListener('pointerdown', (e) => {
@@ -607,7 +607,7 @@ function animate() {
       p[j * 3 + 2] += v.z * dt;
     }
     b.pts.geometry.attributes.position.needsUpdate = true;
-    b.pts.material.opacity = Math.max(b.life / 1.4, 0);
+    b.pts.material.opacity = Math.max(b.life / 1.8, 0);
     if (b.life <= 0) {
       scene.remove(b.pts);
       b.pts.geometry.dispose();
