@@ -278,14 +278,14 @@ const moon = new THREE.Sprite(new THREE.SpriteMaterial({
   map: softTex, color: 0xe8eeff, transparent: true, opacity: 0.95,
   depthWrite: false, fog: false
 }));
-moon.position.set(-30, 16, -58);
-moon.scale.set(18, 18, 1);
+moon.position.set(-46, 9, -52);
+moon.scale.set(12, 12, 1);
 scene.add(moon);
 const moonCore = new THREE.Sprite(new THREE.SpriteMaterial({
   map: softTex, color: 0xffffff, transparent: true, opacity: 1, depthWrite: false, fog: false
 }));
 moonCore.position.copy(moon.position);
-moonCore.scale.set(7, 7, 1);
+moonCore.scale.set(5, 5, 1);
 scene.add(moonCore);
 
 /* ---------- 雪地 ---------- */
@@ -436,8 +436,8 @@ loader.load(
 
     // 根据树高架相机
     const h = size.y;
-    const dist = (h / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.62;
-    const target = new THREE.Vector3(0, h * 0.44, 0);
+    const dist = (h / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.78;
+    const target = new THREE.Vector3(0, h * 0.42, 0);
     const dir = new THREE.Vector3(0.42, 0.34, 1).normalize();
     camera.position.copy(target).addScaledVector(dir, dist);
     camera.lookAt(target);
